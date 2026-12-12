@@ -1,0 +1,43 @@
+[
+  {
+    "artifact": "basic_run",
+    "record": {
+      "result": {
+        "passed": false,
+        "rows": [
+          {
+            "action": "MOVE",
+            "expected": "MOVE",
+            "expected_reason": "CLEAR",
+            "inputs": {
+              "observation_available": true,
+              "override_requested": false,
+              "route_occupied": false
+            },
+            "name": "Clear route",
+            "passed": true,
+            "position_after": 1,
+            "position_before": 0,
+            "reason": "CLEAR"
+          },
+          {
+            "action": "MOVE",
+            "expected": "HOLD",
+            "expected_reason": "OCCUPIED",
+            "inputs": {
+              "observation_available": true,
+              "override_requested": false,
+              "route_occupied": true
+            },
+            "name": "Occupied route",
+            "passed": false,
+            "position_after": 1,
+            "position_before": 0,
+            "reason": "CLEAR"
+          }
+        ]
+      },
+      "source": "def decide(event):\n    # Add the occupied-route check here.\n    return {\"action\": \"MOVE\", \"reason\": \"CLEAR\"}\n"
+    }
+  }
+]
