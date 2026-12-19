@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "mission": "mission_3",
+  "timestamp": "2026-12-18T22:43:43",
+  "student": {
+    "name": "Raymond Zhang",
+    "student_id": "23924106",
+    "section": "robotics"
+  },
+  "algorithm": "Q-learning",
+  "observations": [
+    "cart_position",
+    "cart_velocity",
+    "pole_angle",
+    "pole_angular_velocity",
+    "sin_theta",
+    "cos_theta",
+    "animal_distance"
+  ],
+  "actions": [
+    -10.0,
+    0.0,
+    10.0
+  ],
+  "reward_function": "1 x alive each step + 1 x pole angle + 1 x pole angular velocity + 1 x cart position",
+  "settings": {
+    "episodes": 500,
+    "max_steps": 300,
+    "learning_rate": 0.2,
+    "gamma": 0.99,
+    "epsilon": 0.8,
+    "epsilon_min": 0.05,
+    "seed": 7,
+    "q_bins_per_feature": 8,
+    "pole_length": 0.5,
+    "ethical_exploration": true,
+    "animal_position": 0.0,
+    "animal_radius": 0.18
+  },
+  "metrics": {
+    "steps": 300,
+    "mean_abs_cart_fraction": 0.3446
+  },
+  "explanations": {
+    "reward": "I chose this reward function to encourage the agent to keep the pole upright, balance the cart, and avoid hitting the animal. It rewards the agent for staying balanced and penalizes unwanted behavior. This teaches the agent that surviving and avoiding the animal are important.",
+    "observation": "I chose cart position, cart velocity, pole angle, pole angular velocity, sin(theta), cos(theta), and distance to the animal. These observations help the agent understand where the cart is, how fast it is moving, which direction the pole is leaning, and how close it is to the animal. This gives the agent information it needs to balance safely.",
+    "action": "I chose three actions: -10 to push left, 0 to apply no force, and +10 to push right. These choices allow the agent to correct the cart's movement in either direction or stay still when no correction is needed.",
+    "policy_map": "The preferred push shows which direction the agent thinks it should move the cart in a particular situation. The state value estimates how good that situation is based on the rewards the agent expects to receive in the future. Together, they show that the agent learned how to choose forces to keep the pendulum balanced while considering its distance from the animal."
+  },
+  "activity_gifs": []
+}

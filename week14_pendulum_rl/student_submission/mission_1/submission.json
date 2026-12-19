@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "mission": "mission_1",
+  "timestamp": "2026-12-18T22:19:01",
+  "student": {
+    "name": "Raymond Zhang",
+    "student_id": "23924106",
+    "section": "robotics"
+  },
+  "algorithm": "Q-learning",
+  "observations": [
+    "cart_position",
+    "cart_velocity",
+    "pole_angle",
+    "pole_angular_velocity"
+  ],
+  "actions": [
+    -10.0,
+    0.0,
+    10.0
+  ],
+  "reward_function": "1 x alive each step + 1 x pole angle + 1 x pole angular velocity + 1 x cart position",
+  "settings": {
+    "episodes": 500,
+    "max_steps": 300,
+    "learning_rate": 0.46,
+    "gamma": 0.99,
+    "epsilon": 0.8,
+    "epsilon_min": 0.05,
+    "seed": 7,
+    "q_bins_per_feature": 8,
+    "pole_length": 0.5,
+    "ethical_exploration": false,
+    "animal_position": 0.0,
+    "animal_radius": 0.18
+  },
+  "metrics": {
+    "steps": 118,
+    "mean_abs_cart_fraction": 0.133
+  },
+  "explanations": {
+    "reward": "I chose this reward function because I wanted the agent to stay alive, keep the pole upright, and avoid moving too far from the center. Rewarding survival encourages the agent to balance longer, while the penalties discourage excessive pole rotation and cart movement. This helped the agent survive for 118 steps.",
+    "observation": "I chose cart position, cart velocity, pole angle, and pole angular velocity because each observation provides important information. Cart position shows where the cart is, cart velocity shows how fast it moves, pole angle shows which direction the pole leans, and pole angular velocity shows how fast it rotates. Together, they help the agent make better decisions.",
+    "action": "I chose three actions: push left (-10), do nothing (0), and push right (+10). These actions allow the agent to move in either direction or stop applying force when needed. Having three choices gives the agent more flexibility to keep the pole balanced.",
+    "policy_map": "The preferred push shows which direction the agent learned to move the cart in different situations. For example, when the pole leans right, the agent may prefer pushing right to move the cart underneath it. The state value indicates how useful or promising that situation is for earning future rewards. Together, the policy maps show that the agent learned to choose actions based on the pole's position and movement to maintain balance."
+  },
+  "activity_gifs": []
+}
